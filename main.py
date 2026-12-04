@@ -313,7 +313,7 @@ def calculate_average_wait(minutes_per_visit=15):
 def menu():
     load_data()
     while True:
-        print("\n===== MEDICL CENTR QUEUE SISTEM =====")
+        print("\n===== MEDICAL CENTER QUEUE SYSTEM =====")
         print("1. Add patient")
         print("2. Show patients")
         print("3. Search patient")
