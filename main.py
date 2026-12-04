@@ -281,6 +281,22 @@ def send_reminders():
     print(f"Reminders sent: {count}")
 
 
+def calculate_average_wait(minutes_per_visit=15):
+    queue = waiting_queue()
+    if not queue:
+        print("Queue is empty!")
+        return
+
+    position = {}
+    total = 0
+    for appointment in queue:
+        ahead = position.get(appointment.doctor_id, 0)
+        total += ahead * minutes_per_visit
+        position[appointment.doctor_id] = ahead + 1
+
+    print(f"Average waiting time: {total / len(queue):.1f} min")
+
+
 def menu():
     load_data()
     while True:
@@ -297,6 +313,7 @@ def menu():
         print("10. Call next patient")
         print("11. Cancel appointment")
         print("12. Send SMS reminders")
+        print("13. Average waiting time")
         print("0. Exit")
 
         choice = input("Choose option: ").strip()
@@ -325,6 +342,8 @@ def menu():
             cancel_appointment()
         elif choice == "12":
             send_reminders()
+        elif choice == "13":
+            calculate_average_wait()
         elif choice == "0":
             print("Program finished.")
             break
