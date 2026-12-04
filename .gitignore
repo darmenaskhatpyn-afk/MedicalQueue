@@ -1,2 +1,9 @@
 # Пациенттердің дербес деректері Git-ке түспеуі керек
 data.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.idea/
+.vscode/
