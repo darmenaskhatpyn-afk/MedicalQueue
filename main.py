@@ -104,12 +104,25 @@ def show_patients():
 def search_patient():
     patient_id = input("Enter Patient ID: ").strip()
 
+    found = False
+
     for patient in patients:
         if patient.patient_id == patient_id:
             print(patient.display())
-            return
+            print("Medical history:")
+            for record in patient.history or ["no records"]:
+                print(f"   {record}")
+            print("Appointments:")
+            own = [a for a in appointments if a.patient_id == patient_id]
+            for appointment in own:
+                print(f"   {appointment.display()}")
+            if not own:
+                print("   no appointments")
+            found = True
+            break
 
-    print("Patient not found!")
+    if not found:
+        print("Patient not found!")
 
 
 def add_medical_record():
