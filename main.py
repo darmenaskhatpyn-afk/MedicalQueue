@@ -310,6 +310,10 @@ def calculate_average_wait(minutes_per_visit=15):
     print(f"Average waiting time: {total / len(queue):.1f} min")
 
 
+def count_patients():
+    print(f"Total patients: {len(patients)}")
+
+
 def menu():
     load_data()
     while True:
@@ -327,6 +331,7 @@ def menu():
         print("11. Cancel appointment")
         print("12. Send SMS reminders")
         print("13. Average waiting time")
+        print("14. Count patients")
         print("0. Exit")
 
         choice = input("Choose option: ").strip()
@@ -357,6 +362,8 @@ def menu():
             send_reminders()
         elif choice == "13":
             calculate_average_wait()
+        elif choice == "14":
+            count_patients()
         elif choice == "0":
             print("Program finished.")
             break
