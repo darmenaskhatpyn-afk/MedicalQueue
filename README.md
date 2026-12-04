@@ -1,4 +1,4 @@
-Medical Center Queue System - Main Version
+Medical Center Queue System - Final Version
 
 Медициналық орталықтарға арналған онлайн-жазылу және электронды кезек жүйесі.
 
