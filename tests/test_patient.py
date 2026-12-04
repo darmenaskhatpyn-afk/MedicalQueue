@@ -87,6 +87,21 @@ class TestBooking(unittest.TestCase):
 
         self.assertEqual(main.free_slots(main.doctors[0]), ["2026-12-10 09:00"])
 
+    def test_export_queue(self):
+        self.run_with_input(main.book_appointment, "101", "D1", "1")
+        path = Path(self.tmp.name) / "queue.csv"
+
+        with redirect_stdout(io.StringIO()):
+            main.export_queue(path)
+
+        self.assertIn("101", path.read_text(encoding="utf-8-sig"))
+
+    def test_doctor_workload(self):
+        self.run_with_input(main.book_appointment, "101", "D1", "1")
+        text = self.run_with_input(main.show_doctor_workload)
+
+        self.assertIn("1/1 slots booked (100%)", text)
+
 
 if __name__ == "__main__":
     unittest.main()

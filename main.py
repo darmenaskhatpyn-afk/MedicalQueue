@@ -1,3 +1,4 @@
+import csv
 import json
 import re
 from datetime import date, datetime
@@ -314,6 +315,40 @@ def count_patients():
     print(f"Total patients: {len(patients)}")
 
 
+def search_by_name():
+    query = input("Name contains: ").strip().lower()
+    found = [p for p in patients if query and query in p.name.lower()]
+
+    if not found:
+        print("Patient not found!")
+        return
+
+    for patient in found:
+        print(patient.display())
+
+
+def show_doctor_workload():
+    if not doctors:
+        print("No doctors yet!")
+        return
+
+    for doctor in doctors:
+        total = len(doctor.slots)
+        booked = total - len(free_slots(doctor))
+        percent = 100 * booked / total if total else 0
+        print(f"{doctor.display()}: {booked}/{total} slots booked ({percent:.0f}%)")
+
+
+def export_queue(path=None):
+    path = path or DATA_FILE.with_name("queue.csv")
+    with open(path, "w", encoding="utf-8-sig", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["ticket", "patient_id", "doctor_id", "slot", "status"])
+        for a in waiting_queue():
+            writer.writerow([a.ticket, a.patient_id, a.doctor_id, a.slot, a.status])
+    print(f"Queue exported: {path.name}")
+
+
 def menu():
     load_data()
     while True:
@@ -332,6 +367,9 @@ def menu():
         print("12. Send SMS reminders")
         print("13. Average waiting time")
         print("14. Count patients")
+        print("15. Search patient by name")
+        print("16. Doctor workload")
+        print("17. Export queue to CSV")
         print("0. Exit")
 
         choice = input("Choose option: ").strip()
@@ -364,6 +402,12 @@ def menu():
             calculate_average_wait()
         elif choice == "14":
             count_patients()
+        elif choice == "15":
+            search_by_name()
+        elif choice == "16":
+            show_doctor_workload()
+        elif choice == "17":
+            export_queue()
         elif choice == "0":
             print("Program finished.")
             break
