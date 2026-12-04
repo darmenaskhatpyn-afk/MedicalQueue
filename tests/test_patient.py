@@ -27,6 +27,17 @@ class TestPatient(unittest.TestCase):
         self.assertIn("Dana", result)
         self.assertIn("+77010000002", result)
 
+    def test_count_patients(self):
+        main.patients.clear()
+        main.patients.append(Patient("103", "Aru", "+77010000003", 2001))
+
+        output = io.StringIO()
+        with redirect_stdout(output):
+            main.count_patients()
+
+        self.assertIn("Total patients: 1", output.getvalue())
+        main.patients.clear()
+
 
 class TestBooking(unittest.TestCase):
 
